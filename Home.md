@@ -16,3 +16,21 @@ In the REPL window (left), you can use commands such as `?- ls.`, `?- pwd.` to e
 SWI-Tinker can compile files using use_module/1 or one of the other file loading predicates using their URL, e.g.
 
     ?- use_module('https://raw.githubusercontent.com/ridgeworks/clpBNR/refs/heads/master/prolog/clpBNR.pl').
+
+### Finding your way around
+
+The `?- edit(What).` command can be used to try and edit anything the system can find from the name `What`, e.g., `?- edit(member).` to view the sources of the `member/2` predicate.
+
+Using `?- explain(Term).` the system will print all information related to `Term`.  Known locations are shown as hyperlinks.
+
+### Debugging
+
+Using `?- trace, mygoal.` you can trace the execution of `mygoal`.  The debugger is still a bit primitive, but usable.
+
+### Controlling the output
+
+The color, bold and underline ANSI escape sequences are supported using `ansi_format/3`.   The REPL screen can be wiped using `cls/0`.
+
+One can add HTML output using html/1, a wrapper around [html//1](https://www.swi-prolog.org/pldoc/doc_for?object=html//1).  For example
+
+    ?- html(['What a ', b(nice), ' ', i(world), br([])]).
