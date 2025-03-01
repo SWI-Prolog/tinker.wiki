@@ -27,6 +27,11 @@ Using `?- explain(Term).` the system will print all information related to `Term
 
 Using `?- trace, mygoal.` you can trace the execution of `mygoal`.  The debugger is still a bit primitive, but usable.
 
+### Reading from the user
+
+Currently, SWI-Tinker supports the following predicates to read from the user: `read/1`, `read/2`, `read_term/2`, `read_term/3`, `get_code/1`, `get_code/2`, `get/1`, `get0/1` and `get_single_char/1`.
+The versions without a stream argument are handled special when the `current_input` is `user_input` and the versions with an explicit stream argument if this argument is `user_input`.
+
 ### Controlling the output
 
 The color, bold and underline ANSI escape sequences are supported using `ansi_format/3`.   The REPL screen can be wiped using `cls/0`.
