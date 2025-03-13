@@ -23,7 +23,13 @@ In the REPL window (left), you can use commands such as `?- ls.`, `?- pwd.` to e
 
 SWI-Tinker can compile files using use_module/1 or one of the other file loading predicates using their URL, e.g.
 
-    ?- use_module('https://raw.githubusercontent.com/ridgeworks/clpBNR/refs/heads/master/prolog/clpBNR.pl').
+    ?- use_module('https://raw.githubusercontent.com/JanWielemaker/chat80/refs/heads/master/prolog/chat80.pl').
+
+After which we can start the program using
+
+    ?- chat80:hi.
+
+and ask e.g. _"What rivers are there?"_
 
 ### Finding your way around
 
@@ -47,3 +53,11 @@ The color, bold and underline ANSI escape sequences are supported using `ansi_fo
 One can add HTML output using html/1, a wrapper around [html//1](https://www.swi-prolog.org/pldoc/doc_for?object=html//1).  For example
 
     ?- html(['What a ', b(nice), ' ', i(world), br([])]).
+
+Transformation of Prolog terms to HTML is described with [html//1](https://www.swi-prolog.org/pldoc/doc_for?object=html//1).
+
+The Prolog predicate `cls/0` (`?- cls.`) removes all completed queries from the console.
+
+### Using multiple open queries
+
+SWI-Tinker demonstrates the capabilities of SWI-Prolog _engines_ that allow for multiple asynchronous Prolog engines to coexist.  This is similar to JavaScript `async` functions.  From the Tinker interface you can cause a query to run in a new engine by using __Shift-Enter__ to activate the query.
