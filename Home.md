@@ -48,15 +48,16 @@ The versions without a stream argument are handled special when the `current_inp
 
 ### Controlling the output
 
-The color, bold and underline ANSI escape sequences are supported using `ansi_format/3`.   The REPL screen can be wiped using `cls/0`.
+The preloaded library `tinker.pl` provides a couple of utilities to manage output.  All normal Prolog output predicates work, e.g., write/1, put_char/1, etc.  Color, bold and underline ANSI escape sequences are supported using [ansi_format/3](https://www.swi-prolog.org/pldoc/doc_for?object=ansi_format/3).    Some Tinker specific utilities are:
 
-One can add HTML output using html/1, a wrapper around [html//1](https://www.swi-prolog.org/pldoc/doc_for?object=html//1).  For example
+  - __cls__ <br>
+    Clear the console.  This removes all completed queries and non-query relates output (e.g., the _banner_.
+  - __pp(@Term)__<br>
+    Pretty print a term.
+  - __html(@Spec)__<br>
+    Wrapper around [html//1](https://www.swi-prolog.org/pldoc/doc_for?object=html//1) to add HTML to the output of the current answer. For example
 
-    ?- html(['What a ', b(nice), ' ', i(world), br([])]).
-
-Transformation of Prolog terms to HTML is described with [html//1](https://www.swi-prolog.org/pldoc/doc_for?object=html//1).
-
-The Prolog predicate `cls/0` (`?- cls.`) removes all completed queries from the console.
+        ?- html(['What a ', b(nice), ' ', i(world), br([])]).
 
 ### Using multiple open queries
 
