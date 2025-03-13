@@ -1,5 +1,13 @@
 # SWI-Tinker: A Prolog playground in your browser
 
+## About
+
+SWI-Tinker is SWI-Prolog compiled using [Emscripten](https://emscripten.org/) to [WASM](https://webassembly.org/).  SWI-Prolog for your browser is available as the npm package [swipl-wasm](https://www.npmjs.com/package/swipl-wasm).  This npm package allows for running Prolog inside the browser.  It allows Prolog programs to interact with the browser, e.g., register events, manipulate the DOM, etc.  SWI-Tinker uses this to provide an interactive Prolog system running inside the browser.   The JavaScript module defines a number of classes that facilitate building other interactive Prolog components, e.g., pages using embedded Prolog source, etc.
+
+## Overview
+
+Tinker provides a _source view_ for managing files and a Prolog _console_ for managing queries.  Prolog has access to the WASM _virtual file system_.  Prolog itself is installed in `/swipl`.  User files are stored under `/prolog`, which is also the initial working directory.  The initial and default file is called `scratch.pl`.  The user may insert a Prolog program in this file, use the __(Re)consult__ button to load the program and run queries against this program.
+
 ## Tips and tricks
 
 ### Dealing with files in SWI-Tinker
